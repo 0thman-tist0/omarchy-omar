@@ -1,0 +1,12 @@
+# Puts the "OMAR" wordmark back after omarchy-settings updates overwrite it.
+# Runs before 91-omarchy-initcpio-rebuild.hook, which rebuilds the boot image.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = omarchy-settings
+
+[Action]
+Description = Applying custom OMAR splash logo...
+When = PostTransaction
+Exec = /usr/bin/install -m 644 @CUSTOM_SPLASH_DIR@/Logo.qml /usr/share/omarchy/default/splash/ui/Logo.qml
